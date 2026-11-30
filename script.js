@@ -1,10 +1,10 @@
-let re;
+let re = new RegExp("a^");
 
 browser.action.setIcon({path: "clk.png"});
 
 browser.storage.local.get("realtimeHistoryPurgeRegexp").then((item) =>
     {
-	if (item.realtimeHistoryPurgeRegexp != ""){
+	if (item.realtimeHistoryPurgeRegexp != "" && item.realtimeHistoryPurgeRegexp){
 	    re = new RegExp(item.realtimeHistoryPurgeRegexp);
 	} else {
 	    // matches nothing
@@ -37,7 +37,8 @@ async function iconSwapAct(activeInfo) {
     if (activeInfo == undefined) return;
     const tabId = activeInfo.tabId;
     if (tabId == undefined) return;
-
+    
+    
     const tab = await chrome.tabs.get(tabId);
     const url = tab.url;
 
